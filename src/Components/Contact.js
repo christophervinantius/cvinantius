@@ -1,44 +1,26 @@
 import React from "react";
-import Link from "./Link.js";
+import SectionHeading from "./SectionHeading.js";
+import { contacts } from "../data/profile.js";
 
 function Contact() {
-
-const links = [
-        {
-            href:"https://wa.me/6282231762291",
-            src: "assets/whatsapp_red.png",
-            alt: "WhatsApp"  
-        },
-        {
-            href: "mailto:vinantius7@gmail.com",
-            src: "assets/gmail_red.png",
-            alt: "Gmail"
-        },
-        {
-            href: "https://www.linkedin.com/in/christophervinantius/",
-            src: "assets/linkedin_red.png",
-            alt: "LinkedIn"
-        },
-        {
-            href: "https://www.github.com/christophervinantius/",
-            src: "assets/github_red.png",
-            alt: "GitHub"
-        }
-    ];
-
-    const linksList = links.map((link) => {
-        return <Link href={link.href} src={link.src} alt={link.alt} />
-    }); 
-
     return (
-        <div id="contact-section" className="py-8 flex flex-col items-center justify-center gap-4">
-            <div className="text-3xl text-red-800 font-bold">
-                <h1>Contact Me</h1>
+        <section id="contact-section" className="section section-alt">
+            <div className="container-narrow">
+                <SectionHeading title="Contact Me" />
+                <ul className="flex flex-wrap items-start justify-center gap-6 md:gap-10">
+                    {contacts.map((contact) => (
+                        <li key={contact.label}>
+                            <a className="group flex flex-col items-center gap-2" href={contact.href} target="_blank" rel="noreferrer">
+                                <span className="flex items-center justify-center w-16 h-16 rounded-2xl bg-white dark:bg-gray-100 border border-gray-200 dark:border-gray-700 shadow-sm transition-colors duration-300 group-hover:border-primary">
+                                    <img className="w-8 h-8" src={contact.icon} alt="" width={48} height={48} />
+                                </span>
+                                <span className="text-sm font-medium text-gray-600 dark:text-gray-400 group-hover:text-primary transition duration-300">{contact.label}</span>
+                            </a>
+                        </li>
+                    ))}
+                </ul>
             </div>
-            <div className="">
-                <div className="flex items-center justify-center gap-6 md:gap-12">{linksList}</div>
-            </div>
-        </div>
+        </section>
     );
 }
 

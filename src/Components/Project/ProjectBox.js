@@ -1,25 +1,58 @@
 import React from "react";
 
-function ProjectBox(props) {
+function ProjectBox({ title, image, logo, period, description, stats, highlights, tech, repo, demo }) {
     return (
-        <div className="w-4/5 h-full flex flex-col md:flex-row items-center justify-between text-center bg-red-800 p-8 gap-4 md:gap-8 shadow-xl rounded-xl">
-            <div className="w-full md:w-2/5">
-                <img className="border-3 border-white rounded-xl" src={props.image} alt={props.alt} />
+        <article className="card card-hover overflow-hidden w-full flex flex-col">
+            <div className="overflow-hidden border-b border-gray-200 dark:border-gray-800">
+                <img
+                    className="w-full aspect-video object-cover object-left-top"
+                    src={image}
+                    alt={`Screenshot of ${title}`}
+                    loading="lazy"
+                />
             </div>
-            <div className="w-full md:w-3/5 flex flex-col items-center justify-between gap-4">
-                <div className="text-lg md:text-2xl font-bold text-white">
-                    <h1>{props.title}</h1>
+            <div className="flex-1 flex flex-col gap-4 p-6">
+                <div className="flex flex-col gap-1">
+                    <h3 className="text-xl md:text-2xl font-bold text-gray-900 dark:text-white">
+                        {logo ? (
+                            <img className="h-12 md:h-14 w-auto invert dark:invert-0" src={logo} alt={title} width={390} height={143} />
+                        ) : (
+                            title
+                        )}
+                    </h3>
+                    {/* {period && <p className="text-sm text-gray-500 dark:text-gray-400">{period}</p>} */}
                 </div>
-                <div className="text-sm md:text-md text-white">
-                    <p>{props.content}</p>
-                </div>
-                {props.hrefDemo && (
-                    <a className="text-sm md:text-md font-light px-8 py-2 bg-red-800 text-white hover:bg-white hover:text-red-800 transition duration-500 ease-in-out rounded-xl border-2 border-white" href={props.hrefDemo} target="_blank" rel="noreferrer">Go to live demo</a>
+                <p className="text-sm md:text-base">{description}</p>
+                {/* {stats && (
+                    <dl className="flex flex-wrap gap-3">
+                        {stats.map((stat) => (
+                            <div key={stat.label} className="flex flex-col px-4 py-2 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-100 dark:border-red-900/60">
+                                <dt className="order-2 text-xs text-gray-600 dark:text-gray-400">{stat.label}</dt>
+                                <dd className="order-1 text-2xl font-bold text-primary">{stat.value}</dd>
+                            </div>
+                        ))}
+                    </dl>
                 )}
-                <a className="text-sm md:text-md font-light px-8 py-2 bg-red-800 text-white hover:bg-white hover:text-red-800 transition duration-500 ease-in-out rounded-xl border-2 border-white" href={props.href} target="_blank" rel="noreferrer">Go to repository</a>
+                {highlights && (
+                    <ul className="list-disc pl-5 flex flex-col gap-1 text-sm md:text-base marker:text-primary">
+                        {highlights.map((highlight) => (
+                            <li key={highlight}>{highlight}</li>
+                        ))}
+                    </ul>
+                )} */}
+                <ul className="flex flex-wrap gap-2" aria-label="Tech stack">
+                    {tech.map((item) => (
+                        <li key={item} className="tag">{item}</li>
+                    ))}
+                </ul>
+                <div className="mt-auto pt-2 flex flex-wrap gap-3">
+                    {demo && (
+                        <a className="btn-primary px-4 py-2 text-sm" href={demo} target="_blank" rel="noreferrer">Live demo</a>
+                    )}
+                    <a className="btn-outline px-4 py-2 text-sm" href={repo} target="_blank" rel="noreferrer">Repository</a>
+                </div>
             </div>
-        </div>
-        
+        </article>
     );
 }
 

@@ -1,18 +1,20 @@
 import React from "react";
-import Work from "./Work.js";
-import Organization from "./Organization.js";
+import ExperienceBox from "./ExperienceBox.js";
+import SectionHeading from "../SectionHeading.js";
+import { experience } from "../../data/experience.js";
 
 function Experience() {
     return (
-        <div id="experience-section" className="pt-4 pb-8 px-8 flex flex-col items-center justify-center gap-4">
-            <div class="text-3xl font-bold text-red-800">
-                <h1>Experiences</h1>
+        <section id="experience-section" className="section">
+            <div className="container-narrow">
+                <SectionHeading title="Experience" />
+                <ol className="relative ml-2 md:ml-3 border-l-2 border-gray-200 dark:border-gray-800 flex flex-col gap-8">
+                    {experience.map((item) => (
+                        <ExperienceBox key={`${item.organization}-${item.period}`} {...item} />
+                    ))}
+                </ol>
             </div>
-            <div class="flex flex-col items-center justify-center gap-8">
-                <Work />
-                <Organization />
-            </div>
-        </div>
+        </section>
     );
 }
 

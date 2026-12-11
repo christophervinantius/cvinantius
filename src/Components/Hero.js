@@ -1,20 +1,33 @@
 import React from "react";
+import { profile } from "../data/profile.js";
 
 function Hero() {
+    const hasPhoto = Boolean(profile.photo);
 
     return (
-        <div id="hero-section" className="py-8 flex flex-col items-center justify-center text-center gap-4">
-            <div className="flex flex-col gap-4 text-3xl font-bold text-red-800">
-                <h1>Christopher Vinantius</h1>
-                <a className="text-lg font-light p-1 bg-white text-red-800 rounded-xl border-3 border-red-800 hover:bg-red-800 hover:text-white transition duration-500 ease-in-out" href="https://drive.google.com/file/d/16RyQIhZPwUtx4rdMKCNE0BC_9JpTL3zw/view?usp=sharing" target="_blank" rel="noreferrer">Check out my Curriculum Vitae!</a>
+        <section id="hero-section" className="scroll-mt-20">
+            <div className="container-narrow min-h-[calc(100svh-4rem)] px-4 py-16 flex items-center">
+                <div className={`w-full grid gap-12 items-center ${hasPhoto ? "md:grid-cols-[1.5fr_1fr]" : ""}`}>
+                    <div className={`flex flex-col gap-6 ${hasPhoto ? "items-center text-center md:items-start md:text-left" : "items-center text-center"}`}>
+                        <div className="flex flex-col gap-3">
+                            <h1 className="text-5xl md:text-7xl font-bold tracking-tight text-gray-900 dark:text-white">{profile.name}</h1>
+                            <p className="text-xl md:text-2xl font-medium text-primary">{profile.role}</p>
+                        </div>
+                        <p className="max-w-2xl text-base md:text-lg leading-relaxed text-gray-600 dark:text-gray-400">{profile.summary}</p>
+                        <div className="flex flex-wrap justify-center gap-3">
+                            <a className="btn-primary" href={profile.cvUrl} target="_blank" rel="noreferrer">View my CV</a>
+                            <a className="btn-outline" href="#contact-section">Contact me</a>
+                        </div>
+                    </div>
+                    {hasPhoto && (
+                        <div className="relative mx-auto w-64 md:w-full max-w-sm">
+                            <div className="absolute inset-0 translate-x-4 translate-y-4 rounded-3xl bg-primary-solid/15" aria-hidden="true" />
+                            <img className="relative w-full aspect-square object-cover rounded-3xl shadow-xl" src={profile.photo} alt={profile.name} />
+                        </div>
+                    )}
+                </div>
             </div>
-            <div className="w-4/5 flex flex-col gap-4 text-sm md:text-lg bg-red-800 text-white p-6 shadow-xl rounded-xl">
-                <p><u>Experienced in developing web applications</u> using React.js, Next.js, Vue.js, and Nuxt.</p>
-                <p>Eager to acquire <u>the latest technologies</u> to keep improving myself.</p> 
-                <p>Love to <u>keep myself organized</u> in everything I do.</p>
-                <p>Keen to <u>work hard</u> and to <u>contribute</u> to impactful projects.</p>
-            </div>
-        </div>
+        </section>
     );
 }
 

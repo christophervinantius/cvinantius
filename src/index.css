@@ -1,5 +1,76 @@
-@import url("https://fonts.googleapis.com/css2?family=Rubik&display=swap");
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+    :root {
+        --color-primary: 153 27 27;       /* red-800 */
+        --color-primary-solid: 153 27 27; /* red-800 */
+        color-scheme: light;
+    }
+
+    .dark {
+        --color-primary: 248 113 113;     /* red-400 */
+        --color-primary-solid: 185 28 28; /* red-700 */
+        color-scheme: dark;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-white text-gray-700 dark:bg-gray-950 dark:text-gray-300 transition-colors duration-300;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+        @apply outline outline-2 outline-offset-2 outline-primary;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+            transition-duration: 0.01ms !important;
+        }
+    }
+}
+
+@layer components {
+    .section {
+        @apply scroll-mt-20 py-16 md:py-24 px-4;
+    }
+
+    .section-alt {
+        @apply bg-gray-50 dark:bg-gray-900/50;
+    }
+
+    .container-narrow {
+        @apply w-full max-w-5xl mx-auto;
+    }
+
+    .card {
+        @apply bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl shadow-sm;
+    }
+
+    .card-hover {
+        @apply transition-colors duration-300 hover:border-primary;
+    }
+
+    .btn-primary {
+        @apply inline-flex items-center justify-center px-6 py-3 rounded-xl font-medium bg-primary-solid text-white shadow-sm transition duration-300 hover:bg-red-900 dark:hover:bg-red-600 hover:shadow-md;
+    }
+
+    .btn-outline {
+        @apply inline-flex items-center justify-center px-6 py-3 rounded-xl font-medium border-2 border-primary text-primary transition duration-300 hover:bg-primary-solid hover:border-primary-solid hover:text-white;
+    }
+
+    .tag {
+        @apply inline-block px-3 py-1 rounded-full text-xs md:text-sm font-medium bg-red-50 text-primary border border-red-100 dark:bg-red-950/40 dark:border-red-900/60;
+    }
+}

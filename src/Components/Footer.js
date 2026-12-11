@@ -1,33 +1,11 @@
 import React from "react";
+import { profile } from "../data/profile.js";
 
 function Footer() {
-
-    const currentYear = new Date().getFullYear();
-
-    setInterval(showClock, 1000);
-
-    function showClock() {
-        const date = new Date();
-        let hour = date.getHours();
-        if(hour < 10){
-            hour = "0" + hour;
-        }
-        let min = date.getMinutes();
-        if(min < 10){
-            min = "0" + min;
-        }
-        let sec = date.getSeconds();
-        if(sec < 10){
-            sec = "0" + sec;
-        }
-        document.getElementById("clock").innerHTML = hour + ":" + min + ":" + sec;
-    }
-
     return (
-        <div className="bg-red-800 text-white text-lg text-center p-4">
-            <p id="clock"></p>
-            <p>Christopher Vinantius - {currentYear}</p>
-        </div>
+        <footer className="border-t border-gray-200 dark:border-gray-800 py-6 px-4 text-center text-sm text-gray-500 dark:text-gray-400">
+            <p>&copy; {new Date().getFullYear()} {profile.name}</p>
+        </footer>
     );
 }
 
