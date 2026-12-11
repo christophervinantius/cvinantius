@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(\\(Get-Content node_modules\\\\@fontsource\\\\rubik\\\\package.json -Raw | ConvertFrom-Json\\).exports | ConvertTo-Json -Depth 4)"
+    ]
+  }
+}

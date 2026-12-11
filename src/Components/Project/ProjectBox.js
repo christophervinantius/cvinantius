@@ -8,6 +8,8 @@ function ProjectBox({ title, image, logo, period, description, stats, highlights
                     className="w-full aspect-video object-cover object-left-top"
                     src={image}
                     alt={`Screenshot of ${title}`}
+                    width={960}
+                    height={540}
                     loading="lazy"
                 />
             </div>

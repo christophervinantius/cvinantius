@@ -1,7 +1,8 @@
 export const projects = [
     {
         title: "Indonesia Sim Racing",
-        image: "/assets/Projects/IDSimRacing.png",
+        // WebP copy of IDSimRacing.png, resized to 960px wide (~5x smaller).
+        image: "/assets/Projects/IDSimRacing.webp",
         // White logo shown in place of the title; inverted to black in light mode.
         logo: "/assets/Projects/IDSimRacingLogo.png",
         period: "April 2025 - present",
